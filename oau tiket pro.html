@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#006b3c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OAU Tickets" />
+    <title>OAU Ticket Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="app-icon-192.svg" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="OAU Ticket Payment home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+          <span>OAU Ticket Payment</span>
+        </a>
+
+        <div class="topbar-actions">
+          <button class="install-button" id="installButton" type="button" hidden>Install app</button>
+          <button class="icon-button" type="button" aria-label="Open notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="avatar" type="button" aria-label="Open profile">JD</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-copy" aria-labelledby="page-title">
+          <p class="eyebrow"><span></span> OAU instant ticket payment</p>
+          <h1 id="page-title">Swipe to make it yours.</h1>
+          <p class="subtitle">Bring your phone close and swipe to pay. Fast, secure, and effortless.</p>
+        </section>
+
+        <section class="payment-card" aria-label="Ticket payment">
+          <div class="ticket-summary">
+            <div>
+              <p class="ticket-label">Ticket to</p>
+              <h2>Metro Arena</h2>
+              <p class="ticket-meta">Tonight · 8:00 PM · Gate B</p>
+            </div>
+            <div class="price-block">
+              <span>Total</span>
+              <strong>₦48.00</strong>
+            </div>
+          </div>
+
+          <div class="transfer-stage" id="transferStage">
+            <div class="transfer-rings" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="phone phone-sender" id="senderPhone">
+              <div class="phone-speaker"></div>
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <span>9:41</span>
+                  <span class="status-icons">● ●</span>
+                </div>
+                <div class="wallet-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h14a2 2 0 0 1 2 2v9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12v4" />
+                    <path d="M15 12h5v4h-5a2 2 0 0 1 0-4Z" />
+                  </svg>
+                </div>
+                <p class="phone-small">OAU Ticket</p>
+                <strong>₦48.00</strong>
+                <p class="phone-caption">Swipe to pay</p>
+              </div>
+            </div>
+
+            <div class="swipe-path" aria-hidden="true">
+              <span class="path-line"></span>
+              <span class="path-arrow">›</span>
+              <span class="path-arrow second">›</span>
+            </div>
+
+            <div class="phone phone-receiver">
+              <div class="phone-speaker"></div>
+              <div class="phone-screen receiver-screen">
+                <div class="phone-top">
+                  <span>9:41</span>
+                  <span class="status-icons">● ●</span>
+                </div>
+                <div class="receiver-avatar">M</div>
+                <p class="phone-small">Receive payment</p>
+                <strong>Metro Arena</strong>
+                <p class="phone-caption">Ready to scan</p>
+              </div>
+            </div>
+
+            <div class="success-badge" id="successBadge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="instruction" id="instruction">
+            <span class="gesture-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 11V5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v4c0 4-3 7-7 7h-1c-3 0-5-2-6-4l-2-4a2 2 0 0 1 3-2l1 1Z" />
+              </svg>
+            </span>
+            <div>
+              <strong id="instructionTitle">Swipe the phone to pay</strong>
+              <p id="instructionText">Hold and drag the left phone toward the other phone.</p>
+            </div>
+          </div>
+
+          <button class="pay-button" id="payButton" type="button">
+            <span>Pay ₦48.00</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+
+          <div class="security-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Protected by OAU Ticket Payment</span>
+          </div>
+        </section>
+      </main>
+
+      <section class="utility-grid" aria-label="Money services">
+        <article class="service-card bank-card">
+          <div class="service-heading">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3 2 8h20L12 3Z" />
+              </svg>
+            </span>
+            <div>
+              <p class="service-kicker">Bank transfer</p>
+              <h2>Move money between banks</h2>
+            </div>
+          </div>
+
+          <form id="bankTransferForm">
+            <div class="field-row">
+              <label>
+                From bank
+                <select id="fromBank" required>
+                  <option value="">Choose bank</option>
+                  <option>Access Bank</option>
+                  <option>GTBank</option>
+                  <option>First Bank</option>
+                  <option>Zenith Bank</option>
+                  <option>UBA</option>
+                  <option>Fidelity Bank</option>
+                  <option>Ecobank Nigeria</option>
+                  <option>Moniepoint MFB</option>
+                  <option>Kuda Bank</option>
+                  <option>OPay</option>
+                  <option>PalmPay</option>
+                </select>
+              </label>
+              <label>
+                To bank
+                <select id="toBank" required>
+                  <option value="">Choose bank</option>
+                  <option>Access Bank</option>
+                  <option>GTBank</option>
+                  <option>First Bank</option>
+                  <option>Zenith Bank</option>
+                  <option>UBA</option>
+                  <option>Fidelity Bank</option>
+                  <option>Ecobank Nigeria</option>
+                  <option>Moniepoint MFB</option>
+                  <option>Kuda Bank</option>
+                  <option>OPay</option>
+                  <option>PalmPay</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Recipient account
+              <input id="accountNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter account number" required />
+            </label>
+
+            <label>
+              Amount
+              <div class="amount-field">
+                <span>₦</span>
+                <input id="transferAmount" type="number" min="1" step="0.01" placeholder="0.00" required />
+              </div>
+            </label>
+
+            <button class="service-button" type="submit">
+              <span>Transfer money</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="form-status" id="transferStatus" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="service-card ticket-converter">
+          <div class="service-heading">
+            <span class="service-icon converter-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 7h14M5 17h14M8 4 5 7l3 3M16 14l3 3-3 3" />
+              </svg>
+            </span>
+            <div>
+              <p class="service-kicker">Ticket converter</p>
+              <h2>Turn money into tickets</h2>
+            </div>
+          </div>
+
+          <div class="converter-panel">
+            <label for="moneyAmount">Money available</label>
+            <div class="converter-input">
+              <span>₦</span>
+              <input id="moneyAmount" type="number" min="0" step="1" value="1000" inputmode="decimal" />
+            </div>
+
+            <div class="conversion-rate">
+              <span>Conversion rate</span>
+              <strong>₦100 = 1 ticket</strong>
+            </div>
+
+            <div class="conversion-arrow" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6" /></svg>
+              <span></span>
+            </div>
+
+            <div class="ticket-result" aria-live="polite">
+              <div>
+                <span>Your tickets</span>
+                <strong id="ticketCount">10</strong>
+              </div>
+              <div class="ticket-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7Z" />
+                  <path d="M13 7v10" />
+                </svg>
+              </div>
+            </div>
+
+            <button class="service-button converter-button" id="convertButton" type="button">
+              <span>Convert to tickets</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="form-status" id="convertStatus" aria-live="polite"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="tutorial-section" aria-labelledby="tutorial-title">
+        <div class="section-heading">
+          <p class="service-kicker">Quick guide</p>
+          <h2 id="tutorial-title">How to use OAU Ticket Payment</h2>
+          <p>Four simple steps to pay, transfer money, or convert your balance into tickets.</p>
+        </div>
+
+        <div class="tutorial-grid">
+          <article class="tutorial-step">
+            <span>01</span>
+            <h3>Choose a payment</h3>
+            <p>Review your ticket details and total before continuing.</p>
+          </article>
+          <article class="tutorial-step">
+            <span>02</span>
+            <h3>Swipe or tap</h3>
+            <p>Drag the left phone toward the receiver, or tap the payment button.</p>
+          </article>
+          <article class="tutorial-step">
+            <span>03</span>
+            <h3>Transfer or convert</h3>
+            <p>Move money between Nigerian banks or convert ₦100 into one ticket.</p>
+          </article>
+          <article class="tutorial-step">
+            <span>04</span>
+            <h3>Confirm and enjoy</h3>
+            <p>Check your confirmation message and keep your ticket ready for entry.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="support-grid" aria-label="Refund and feedback">
+        <article class="service-card support-card">
+          <div class="service-heading">
+            <span class="service-icon refund-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6" />
+              </svg>
+            </span>
+            <div>
+              <p class="service-kicker">Refund request</p>
+              <h2>Request your money back</h2>
+            </div>
+          </div>
+
+          <form id="refundForm">
+            <label>
+              Ticket or transaction ID
+              <input id="refundId" type="text" placeholder="Example: OAU-123456" required />
+            </label>
+            <label>
+              Refund reason
+              <select id="refundReason" required>
+                <option value="">Choose a reason</option>
+                <option>Ticket cancelled</option>
+                <option>Wrong ticket purchased</option>
+                <option>Duplicate payment</option>
+                <option>Event rescheduled</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Additional details
+              <textarea id="refundDetails" rows="3" placeholder="Tell us what happened"></textarea>
+            </label>
+            <button class="service-button" type="submit">
+              <span>Submit refund request</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="form-status" id="refundStatus" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="service-card support-card">
+          <div class="service-heading">
+            <span class="service-icon feedback-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" />
+                <path d="M8 9h8M8 13h5" />
+              </svg>
+            </span>
+            <div>
+              <p class="service-kicker">Your feedback</p>
+              <h2>Help us improve</h2>
+            </div>
+          </div>
+
+          <form id="feedbackForm" action="mailto:folakeyeeadisa@gmail.com" method="post" enctype="text/plain">
+            <label>
+              Your name
+              <input id="feedbackName" type="text" placeholder="Optional" />
+            </label>
+            <label>
+              Rating
+              <select id="feedbackRating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Very good</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Poor</option>
+              </select>
+            </label>
+            <label>
+              Your message
+              <textarea id="feedbackMessage" rows="3" placeholder="Share your experience..." required></textarea>
+            </label>
+            <button class="service-button converter-button" type="submit">
+              <span>Send feedback</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="form-status" id="feedbackStatus" aria-live="polite"></p>
+          </form>
+        </article>
+      </section>
+
+      <footer>
+        <span>© 2026 OAU Ticket Payment</span>
+        <span>Safe · Simple · Instant</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon">✓</span>
+      <div>
+        <strong>Payment complete</strong>
+        <p>Your ticket is now ready.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
